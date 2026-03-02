@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEAR DECORATORS | PVC Wall Panels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass-effect { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .filter-btn.active { background-color: #d97706; color: white; border-color: #d97706; }
+        .gallery-item { transition: all 0.4s ease; }
+        .gallery-item.hidden { display: none; }
+        .gallery-img { height: 350px; width: 100%; object-fit: cover; }
+
+        /* NEW FEATURE: Before/After Slider Styles */
+        .comparison-container { position: relative; width: 100%; height: 450px; overflow: hidden; border-radius: 2rem; }
+        .before-img, .after-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .after-img { width: 50%; border-right: 4px solid #d97706; }
+        .slider-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #d97706; cursor: ew-resize; transform: translateX(-50%); z-index: 10; }
+        .slider-handle::before { content: '↔'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #d97706; color: white; padding: 10px; border-radius: 50%; font-weight: bold; }
+        
+        /* NEW FEATURE: Swatch Styles */
+        .swatch { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 3px solid white; transition: 0.3s; }
+        .swatch:hover { transform: scale(1.1); }
+        .swatch.active { border-color: #d97706; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-slate-900">
+
+    <nav class="glass-effect sticky top-0 z-50 shadow-sm p-4 flex justify-between items-center px-6 lg:px-20">
+        <h1 class="text-2xl font-black text-slate-900 uppercase">DEAR <span class="text-amber-600">DECORATORS</span></h1>
+        <div class="hidden md:flex space-x-8 text-slate-600 font-bold uppercase text-sm items-center">
+            <a href="#home">Home</a>
+            <a href="#visualizer">Visualizer</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#comparison">Why PVC?</a>
+        </div>
+    </nav>
+
+    <header id="home" class="relative bg-slate-900 h-[600px] flex items-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1920" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        <div class="relative max-w-7xl mx-auto px-6 text-white">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6">Wall Panels<br>Redefined.</h2>
+            <p class="text-lg text-gray-300 mb-10 max-w-xl">Transform your space with high-end PVC finishes. Termite-proof, damp-proof, and installed in under 24 hours.</p>
+            <div class="flex gap-4">
+                <a href="#visualizer" class="bg-amber-600 px-10 py-4 rounded-lg font-bold uppercase">Start Visualizing</a>
+                <a href="#price-calculator" class="bg-white/10 border border-white/20 px-10 py-4 rounded-lg font-bold uppercase">Instant Price</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-black uppercase italic mb-8 underline decoration-amber-500 underline-offset-8">See The Magic</h2>
+            <div class="comparison-container shadow-2xl border-8 border-white" onmousemove="moveSlider(event)" ontouchmove="moveSlider(event)">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200" class="before-img" alt="Plain wall">
+                <div class="after-img" id="after-img">
+                    <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1200" style="width: 100vw; height: 450px; object-fit: cover;" alt="PVC Panel">
+                </div>
+                <div class="slider-handle" id="slider-handle"></div>
+            </div>
+            <p class="mt-4 text-slate-500 font-bold uppercase text-xs tracking-widest">Drag the center bar to compare</p>
+        </div>
+    </section>
+
+    <section id="visualizer" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <img id="main-room" src="https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&q=80&w=1200" class="rounded-[2rem] shadow-2xl w-full">
+                <div class="mt-6 flex gap-4 justify-center items-center">
+                    <span class="text-xs font-bold uppercase text-slate-400">Select Finish:</span>
+                    <div class="swatch active bg-[#5d4037]" title="Classic Oak" onclick="changeTexture('https://images.unsplash.com/photo-1616137422495-1e9e46e2aa77?auto=format&fit=crop&q=80&w=1200', this)"></div>
+                    <div class="swatch bg-[#eceff1]" title="Statuary Marble" onclick="changeTexture('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=1200', this)"></div>
+                    <div class="swatch bg-[#263238]" title="Charcoal Fluted" onclick="changeTexture('https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&q=80&w=1200', this)"></div>
+                </div>
+            </div>
+            <div id="price-calculator" class="bg-slate-900 text-white p-8 rounded-[2rem] shadow-2xl">
+                <h3 class="font-bold text-amber-500 mb-6 uppercase italic">Price Calculator</h3>
+                <div class="space-y-5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="wall-width" value="10" oninput="updateEstimate()" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white" placeholder="Width">
+                        <input type="number" id="wall-height" value="10" oninput="updateEstimate()" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white" placeholder="Height">
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded-xl flex justify-between items-center">
+                        <span class="text-amber-500 text-xs font-black uppercase">Total Quote (@₹35)</span>
+                        <span id="display-price" class="font-black text-2xl text-white">₹3,500</span>
+                    </div>
+                    <button onclick="sendWhatsApp()" class="w-full bg-[#25D366] py-4 rounded-2xl font-black uppercase flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-4xl font-black uppercase italic mb-8">Real Project Gallery</h2>
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterGallery('all', this)" class="filter-btn active px-8 py-2 rounded-full border-2 font-bold uppercase text-xs">All</button>
+                <button onclick="filterGallery('living', this)" class="filter-btn px-8 py-2 rounded-full border-2 font-bold uppercase text-xs">Living Room</button>
+                <button onclick="filterGallery('bedroom', this)" class="filter-btn px-8 py-2 rounded-full border-2 font-bold uppercase text-xs">Bedroom</button>
+                <button onclick="filterGallery('office', this)" class="filter-btn px-8 py-2 rounded-full border-2 font-bold uppercase text-xs">Office</button>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="gallery-item living rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+                <div class="gallery-item bedroom rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+                <div class="gallery-item office rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+                <div class="gallery-item living rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+                <div class="gallery-item bedroom rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1560185033-9e173e86e097?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+                <div class="gallery-item office rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&q=80&w=800" class="gallery-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl font-black text-center uppercase italic mb-10">Common Questions</h2>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm cursor-pointer border border-slate-100" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold uppercase text-sm">
+                        <span>Is it safe from termites?</span>
+                        <i class="fas fa-plus text-amber-600"></i>
+                    </div>
+                    <p class="hidden mt-4 text-slate-500 text-sm">Yes! Unlike wood, PVC is a synthetic material that termites cannot eat or inhabit.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm cursor-pointer border border-slate-100" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold uppercase text-sm">
+                        <span>Can I wash the panels?</span>
+                        <i class="fas fa-plus text-amber-600"></i>
+                    </div>
+                    <p class="hidden mt-4 text-slate-500 text-sm">Absolutely. You can use a damp cloth or mild soap water to clean them without any damage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparison" class="bg-slate-900 py-24 px-6 text-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-black text-center uppercase italic mb-12">The Ultimate Comparison</h2>
+            <div class="overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-800/30">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-slate-800">
+                            <th class="p-8 text-amber-500 uppercase text-xs">Feature</th>
+                            <th class="p-8 text-slate-400 uppercase text-xs">Paint/Wallpaper</th>
+                            <th class="p-8 text-amber-500 uppercase text-xs">Dear PVC Panels</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-800">
+                            <td class="p-8 font-bold">Life Span</td>
+                            <td class="p-8 text-slate-500">2-3 Years</td>
+                            <td class="p-8">15+ Years</td>
+                        </tr>
+                        <tr class="border-b border-slate-800">
+                            <td class="p-8 font-bold">Waterproof</td>
+                            <td class="p-8 text-slate-500">No</td>
+                            <td class="p-8 text-green-400">100% Waterproof</td>
+                        </tr>
+                        <tr class="border-b border-slate-800">
+                            <td class="p-8 font-bold">Installation</td>
+                            <td class="p-8 text-slate-500">Messy (7 Days)</td>
+                            <td class="p-8">Clean (24 Hours)</td>
+                        </tr>
+                        <tr class="bg-amber-600/10">
+                            <td class="p-8 font-bold">Total Cost</td>
+                            <td class="p-8 text-slate-500 italic">Recurring</td>
+                            <td class="p-8 text-amber-500 font-black">ONE-TIME</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ORIGINAL SCRIPTS
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+        function updateEstimate() {
+            const w = document.getElementById('wall-width').value || 0;
+            const h = document.getElementById('wall-height').value || 0;
+            document.getElementById('display-price').innerText = `₹${(w * h * 35).toLocaleString('en-IN')}`;
+        }
+        function sendWhatsApp() {
+            const price = document.getElementById('display-price').innerText;
+            window.open(`https://wa.me/910000000000?text=My estimate is ${price}. Requesting visit.`);
+        }
+
+        // NEW FEATURE SCRIPTS
+        function moveSlider(e) {
+            const container = document.querySelector('.comparison-container');
+            const rect = container.getBoundingClientRect();
+            let x = (e.pageX || e.touches[0].pageX) - rect.left;
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            let percent = (x / rect.width) * 100;
+            document.getElementById('after-img').style.width = percent + "%";
+            document.getElementById('slider-handle').style.left = percent + "%";
+        }
+
+        function changeTexture(imgSrc, el) {
+            document.getElementById('main-room').src = imgSrc;
+            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function toggleFaq(el) {
+            const p = el.querySelector('p');
+            const icon = el.querySelector('i');
+            p.classList.toggle('hidden');
+            icon.classList.toggle('fa-plus');
+            icon.classList.toggle('fa-minus');
+        }
+
+        updateEstimate();
+    </script>
+</body>
+</html>
